@@ -24,7 +24,7 @@ Não confundir com os avisos ao operador e à equipe (284, ADR 0006).
     { "type": "vcs", "url": "https://github.com/urbanodev81/midia" },
     { "type": "vcs", "url": "https://github.com/urbanodev81/aviso-no-site" }
 ],
-"require": { "urbanodev/midia": "0.2.4", "urbanodev/aviso-no-site": "0.1.0" }   // versão exata
+"require": { "urbanodev/midia": "0.2.4", "urbanodev/aviso-no-site": "0.2.0" }   // versão exata
 ```
 
 ```bash
@@ -109,8 +109,29 @@ Cores: o texto sobre `cor` é calculado pelo contraste (`cor.js`). O fundo e o t
 de `--aviso-fundo`, `--aviso-texto`, `--aviso-suave` e `--aviso-linha`, com claro e escuro
 prontos (classe `.dark` no `<html>`). O empilhamento é `--aviso-z` (padrão 1000).
 
-A regra do visitante (`regra.js`) não depende de framework: o Blade dos sites pequenos (D2)
-usa a mesma.
+A regra do visitante (`regra.js`) não depende de framework: o painel dos sites Blade usa a mesma.
+O CSS mora em `resources/js/painel.css`, um arquivo só para o Vue e para o Blade.
+
+### Painel do visitante em site Blade (sem build)
+
+```blade
+{{-- no fim do <body> do layout do site --}}
+<x-aviso-no-site::painel site="wj" cor="#C7373C" :logo="asset('logo.png')" :nome="config('app.name')" />
+```
+
+Sem aviso no ar, o componente não imprime nada. Com aviso, imprime os dados num
+`<script type="application/json">`, o `painel.css` e o módulo `painel.js` (JS puro, sem `eval`, sem
+`innerHTML` com dado do aviso), que o pacote serve pela rota `/_aviso-no-site/{arquivo}` (lista
+fechada, `?v=` muda com a versão, cache de um ano). Nada de `vendor:publish` no deploy. Cabe numa CSP
+com `script-src 'self'`; a imagem do aviso vem do disco do `midia` (`img-src 'self'` basta no disco
+público local).
+
+`escopo` cai em `Escopo::atual()` (nulo nos sites pequenos). As cores do site entram pelas variáveis
+`--aviso-fundo`, `--aviso-texto`, `--aviso-suave`, `--aviso-linha` e `--aviso-z`, no CSS do próprio
+site, nos dois temas. O painel avisa o resto da página pelos eventos `aviso-no-site:abriu` e
+`aviso-no-site:fechou` no `document`.
+
+Sistema só com Vue pode desligar a rota: `AVISO_NO_SITE_ROTA_DOS_ARQUIVOS=false`.
 
 ### Sem IA e sem tela
 

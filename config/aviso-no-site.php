@@ -6,6 +6,13 @@ return [
     'carregar_migrations' => env('AVISO_NO_SITE_CARREGAR_MIGRATIONS', true),
 
     /*
+     * Rota `/_aviso-no-site/{arquivo}` que serve o painel em JS puro (painel.js,
+     * painel.css, artes) para os sites Blade. Sistema só com Vue (USI) pode
+     * desligar; ligada não custa nada a quem não usa o componente.
+     */
+    'rota_dos_arquivos' => env('AVISO_NO_SITE_ROTA_DOS_ARQUIVOS', true),
+
+    /*
      * Escopo por cliente: a COLUNA e o RESOLVEDOR são os do `urbanodev/midia`
      * (`midia.escopo`), porque a imagem do aviso é uma Midia e os dois têm que
      * concordar sobre quem é o cliente. `obrigatorio` nulo segue o do `midia`.

@@ -1,0 +1,255 @@
+/*
+ * O visual do painel do visitante, num arquivo só: o componente Vue (USI) e o
+ * painel em JS puro dos sites Blade (painel.js) usam este mesmo CSS.
+ * Tudo com prefixo `avs-`. Cores do site entram por `--aviso-fundo`,
+ * `--aviso-texto`, `--aviso-suave`, `--aviso-linha` e `--aviso-z`; o escuro
+ * pronto vale com `.dark` no <html>.
+ */
+
+/* ── Painel ───────────────────────────────────────────── */
+.avs-caixa button {
+    /* Botão não herda a fonte do site sozinho. */
+    font: inherit;
+}
+.avs-veu {
+    --avs-fundo: var(--aviso-fundo, #ffffff);
+    --avs-texto: var(--aviso-texto, #0d1321);
+    --avs-suave: var(--aviso-suave, #3e4550);
+    --avs-linha: var(--aviso-linha, #dfe2e8);
+    position: fixed;
+    inset: 0;
+    z-index: var(--aviso-z, 1000);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    background: rgb(13 19 33 / 0.6);
+    backdrop-filter: blur(4px);
+}
+.dark .avs-veu {
+    --avs-fundo: var(--aviso-fundo, #212832);
+    --avs-texto: var(--aviso-texto, #f7f8fa);
+    --avs-suave: var(--aviso-suave, #c6cbd4);
+    --avs-linha: var(--aviso-linha, #3e4550);
+    background: rgb(0 0 0 / 0.7);
+}
+.avs-caixa {
+    width: min(520px, 100%);
+    max-height: calc(100dvh - 32px);
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    background: var(--avs-fundo);
+    color: var(--avs-texto);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.3);
+    border-top: 4px solid var(--avs-marca);
+    /* A caixa só recebe foco para o leitor de tela anunciar o diálogo; quem
+       mostra o foco são os botões (cada um tem o anel na cor do site). */
+    outline: none;
+    font-size: 15px;
+    line-height: 1.55;
+}
+.avs-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 4px 0 20px;
+}
+.avs-contagem {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--avs-suave);
+}
+.avs-x,
+.avs-seta {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--avs-texto);
+    cursor: pointer;
+}
+.avs-x:hover,
+.avs-seta:hover:not(:disabled) {
+    background: var(--avs-linha);
+}
+.avs-seta:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+.avs-corpo {
+    padding: 4px 20px 16px;
+    overflow-y: auto;
+}
+.avs-imagem {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.avs-atualizado {
+    display: inline-block;
+    margin: 16px 0 0;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    background: var(--avs-linha);
+    color: var(--avs-texto);
+    font-size: 13px;
+    font-weight: 600;
+}
+.avs-titulo {
+    margin: 16px 0 4px;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.avs-texto {
+    margin: 0;
+    white-space: pre-line;
+    color: var(--avs-suave);
+    overflow-wrap: anywhere;
+}
+.avs-botao,
+.avs-fechar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.avs-botao {
+    margin-top: 16px;
+    border: 0;
+    background: var(--avs-marca);
+    color: var(--avs-marca-texto);
+}
+.avs-fechar {
+    border: 1px solid var(--avs-linha);
+    background: transparent;
+    color: var(--avs-texto);
+}
+.avs-botao:focus-visible,
+.avs-fechar:focus-visible,
+.avs-x:focus-visible,
+.avs-seta:focus-visible,
+.avs-dispensar:focus-visible {
+    outline: 3px solid var(--avs-marca);
+    outline-offset: 2px;
+}
+.avs-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px 16px 20px;
+    border-top: 1px solid var(--avs-linha);
+}
+.avs-dispensar {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--avs-suave);
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.avs-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .avs-caixa {
+        animation: avs-entra 180ms ease-out;
+    }
+    @keyframes avs-entra {
+        from { opacity: 0; transform: translateY(8px) scale(0.98); }
+        to { opacity: 1; transform: none; }
+    }
+}
+
+/* ── Arte do kit de datas ─────────────────────────────── */
+.avs-arte {
+    /* A faixa escala com a largura da arte: miniatura no painel ou painel do visitante. */
+    container-type: inline-size;
+    position: relative;
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #0d1321;
+}
+.avs-arte-fundo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.avs-arte-faixa {
+    position: absolute;
+    left: clamp(6px, 2.5cqi, 12px);
+    right: clamp(6px, 2.5cqi, 12px);
+    bottom: clamp(6px, 2.5cqi, 12px);
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 2.5cqi, 12px);
+    min-height: clamp(28px, 10cqi, 48px);
+    padding: clamp(4px, 1.6cqi, 8px) clamp(8px, 3.2cqi, 16px) clamp(4px, 1.6cqi, 8px) clamp(4px, 1.6cqi, 8px);
+    border-radius: 10px;
+    background: var(--avs-marca);
+    color: var(--avs-marca-texto);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+.avs-arte-logo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: clamp(22px, 8.4cqi, 40px);
+    height: clamp(22px, 8.4cqi, 40px);
+    border-radius: 8px;
+    background: #ffffff;
+    overflow: hidden;
+}
+.avs-arte-logo img {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+}
+.avs-arte-nome {
+    font-weight: 700;
+    font-size: clamp(11px, 3.2cqi, 15px);
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.avs-arte-amostra {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: rgb(0 0 0 / 0.65);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}

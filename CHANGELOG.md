@@ -2,6 +2,18 @@
 
 ## [Não lançado]
 
+### Adicionado (v0.2.0, D2: sites Blade)
+- Painel do visitante em JS puro (`resources/js/painel.js`), com a mesma regra (`regra.js`) e o
+  mesmo visual do componente Vue, para os sites que não passam por build. Cabe na CSP estrita.
+- Componente `<x-aviso-no-site::painel>`: sem aviso no ar não imprime nada; com aviso, dados em JSON
+  que não executa, CSS e módulo.
+- Rota `/_aviso-no-site/{arquivo}` que serve o painel da pasta do pacote (lista fechada, cache longo
+  com `?v=`). Desliga com `AVISO_NO_SITE_ROTA_DOS_ARQUIVOS=false`.
+
+### Alterado (v0.2.0)
+- O CSS do painel e da arte saiu dos `.vue` para `resources/js/painel.css`, importado pelos dois
+  componentes: um visual só para Vue e Blade. Os nomes de classe (`avs-`) não mudaram.
+
 ### Adicionado
 - **v0.1.0:** aviso no site para o visitante (ADR 0008 do Sócrates, pendência 293). Tabela
   `avisos_no_site` com escopo do `midia`, vários avisos por site, período no fuso do dono,
