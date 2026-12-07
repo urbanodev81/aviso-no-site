@@ -1,0 +1,43 @@
+{
+    "name": "urbanodev/aviso-no-site",
+    "description": "Aviso no site para o visitante: vários avisos por site num painel só, período e frequência escolhidos pelo dono, \"não mostrar mais\" guardado só no navegador (LGPD), imagem opcional e kit de datas.",
+    "type": "library",
+    "license": "MIT",
+    "repositories": [
+        { "type": "vcs", "url": "https://github.com/urbanodev81/midia" }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/console": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/validation": "^12.0 || ^13.0",
+        "urbanodev/midia": "^0.2.4"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "UrbanoDev\\AvisoNoSite\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "UrbanoDev\\AvisoNoSite\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "UrbanoDev\\AvisoNoSite\\AvisoNoSiteServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}
