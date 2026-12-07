@@ -2,6 +2,10 @@
 
 ## [Não lançado]
 
+### Corrigido (v0.2.1)
+- Em site com rolagem suave (Lenis), a rodinha rolava a página por trás do painel aberto. O véu
+  leva `data-lenis-prevent` (no Vue e no JS puro). Achado na WJ.
+
 ### Adicionado (v0.2.0, D2: sites Blade)
 - Painel do visitante em JS puro (`resources/js/painel.js`), com a mesma regra (`regra.js`) e o
   mesmo visual do componente Vue, para os sites que não passam por build. Cabe na CSP estrita.

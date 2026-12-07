@@ -179,6 +179,9 @@ export function montarPainel(avisos, opcoes) {
     function abrir() {
         focoAnterior = document.activeElement;
         veu = el('div', 'avs-veu');
+        // Site com rolagem suave (Lenis, como a WJ): sem isto a rodinha rola a
+        // página por trás do véu, porque o Lenis não respeita o overflow travado.
+        veu.setAttribute('data-lenis-prevent', '');
         veu.addEventListener('click', (e) => {
             if (e.target === veu) fechar();
         });

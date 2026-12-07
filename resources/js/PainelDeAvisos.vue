@@ -158,7 +158,7 @@ defineExpose({ abrir, fechar });
 
 <template>
     <Teleport to="body">
-        <div v-if="aberto && atual" class="avs-veu" @click.self="fechar">
+        <div v-if="aberto && atual" class="avs-veu" data-lenis-prevent @click.self="fechar">
             <div
                 ref="caixa"
                 class="avs-caixa"

@@ -24,7 +24,7 @@ Não confundir com os avisos ao operador e à equipe (284, ADR 0006).
     { "type": "vcs", "url": "https://github.com/urbanodev81/midia" },
     { "type": "vcs", "url": "https://github.com/urbanodev81/aviso-no-site" }
 ],
-"require": { "urbanodev/midia": "0.2.4", "urbanodev/aviso-no-site": "0.2.0" }   // versão exata
+"require": { "urbanodev/midia": "0.2.4", "urbanodev/aviso-no-site": "0.2.1" }   // versão exata
 ```
 
 ```bash
